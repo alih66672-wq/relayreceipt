@@ -1,5 +1,9 @@
 ![RelayReceipt: hand off the work and check what changed](banner.svg)
 
+<p align="center"><a href="https://alih66672-wq.github.io/relayreceipt/"><strong>Try it now</strong></a></p>
+
+Try an example handoff in your browser: change the angle step, see which files changed, and copy the packet. No installation, account, or upload.
+
 [العربية](README.ar.md) · [Security](SECURITY.md) · [Deployment](#chatgpt-and-other-remote-mcp-hosts)
 
 **RelayReceipt** is a portable handoff for switching AI assistants halfway through a project. It preserves a short, reviewed brief plus SHA-256 fingerprints of files you explicitly select. The receiving assistant can tell whether it is looking at the same files before treating the brief as current.
