@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>RelayReceipt · Handoff builder</title>
+  <link rel="stylesheet" href="ui.css">
+  <script type="module" src="ui.mjs"></script>
+</head>
+<body>
+<header class="top shell">
+  <div class="mark" dir="ltr"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9"/><path d="M8 13h14l-4-4M24 19H10l4 4"/></svg>RelayReceipt</div>
+  <div class="top-actions">
+    <span class="badge"><i></i><span data-ui="local">Runs locally</span></span>
+    <div id="language" class="language" role="group" aria-label="Interface language" data-label="language">
+      <button id="lang-en" type="button" lang="en" aria-pressed="true">English</button>
+      <button id="lang-ar" type="button" lang="ar" aria-pressed="false">العربية</button>
+    </div>
+  </div>
+</header>
+<main class="shell">
+  <section class="hero">
+    <span class="eyebrow" data-ui="eyebrow">Handoff between AI assistants</span>
+    <h1><span class="hero-title" data-ui="headline">Pick up where you left off</span><span class="accent">.</span></h1>
+    <p data-ui="intro">Pack your goal, decisions, and next step into one handoff. Copy it to another ChatGPT account, Claude, or Gemini.</p>
+    <p class="mini" data-ui="notice">Chat history and files do not transfer automatically. Attach any required files in the receiving chat.</p>
+  </section>
+  <div class="cards">
+    <section class="card">
+      <div class="tag" data-ui="one">1 / Prepare the packet</div>
+      <h2 data-ui="brief">Work brief</h2>
+      <div class="tabs" role="group" aria-label="Preparation method" data-label="mode">
+        <button type="button" id="mode-compose" aria-pressed="true" data-ui="compose">Write a brief</button>
+        <button type="button" id="mode-import" aria-pressed="false" data-ui="import">Import a receipt</button>
+      </div>
+      <form id="form">
+        <fieldset id="compose">
+          <label for="goal" data-ui="goal">What are you trying to do?</label>
+          <input id="goal" name="goal" dir="auto" maxlength="1400" required placeholder="Example: Build a prototype for a digital product" data-placeholder="goalPH">
+          <div class="row">
+            <div><label for="done" data-ui="done">What did you finish?</label><textarea id="done" name="done" rows="3" dir="auto" placeholder="One item per line" data-placeholder="linePH"></textarea></div>
+            <div><label for="decisions" data-ui="decisions">What did you decide?</label><textarea id="decisions" name="decisions" rows="3" dir="auto" placeholder="One decision per line" data-placeholder="decisionPH"></textarea></div>
+          </div>
+          <label for="next" data-ui="next">What's next?</label>
+          <textarea id="next" name="next" rows="2" dir="auto" required placeholder="The first step for the next assistant" data-placeholder="nextPH"></textarea>
+          <label for="risks"><span data-ui="risks">What's still uncertain?</span> <span class="optional" data-ui="optional">Optional</span></label>
+          <textarea id="risks" name="risks" rows="2" dir="auto" placeholder="Missing information or an unchecked assumption" data-placeholder="risksPH"></textarea>
+        </fieldset>
+        <fieldset id="import" hidden disabled>
+          <label for="receipt" data-ui="receipt">Handoff receipt (JSON)</label>
+          <textarea id="receipt" name="receipt" rows="6" dir="ltr" spellcheck="false" required placeholder="Paste a RelayReceipt JSON object" data-placeholder="receiptPH"></textarea>
+          <label for="manifest"><span data-ui="manifest">Current file fingerprints (JSON)</span> <span class="optional" data-ui="optional">Optional</span></label>
+          <textarea id="manifest" name="manifest" rows="3" dir="ltr" spellcheck="false" placeholder="Paste a fresh manifest to check changed files" data-placeholder="manifestPH"></textarea>
+        </fieldset>
+        <details id="engineering">
+          <summary><span data-ui="engineering">Engineering simulation details</span> <span class="optional" data-ui="optional">Optional</span></summary>
+          <label for="setup" data-ui="setup">Inputs, units, and model setup</label><textarea id="setup" name="setup" rows="2" dir="auto"></textarea>
+          <label for="assumptions" data-ui="assumptions">Assumptions and boundary conditions</label><textarea id="assumptions" name="assumptions" rows="2" dir="auto"></textarea>
+          <label for="results" data-ui="results">Reported results and conclusion</label><textarea id="results" name="results" rows="2" dir="auto"></textarea>
+          <label for="safetyLimits" data-ui="safetyLimits">Safety angle or limits: calculated or assumed?</label><textarea id="safetyLimits" name="safetyLimits" rows="2" dir="auto"></textarea>
+          <label for="unverified" data-ui="unverified">What needs to be checked?</label><textarea id="unverified" name="unverified" rows="2" dir="auto"></textarea>
+          <p class="mini" data-ui="simulationNote">The tool carries your notes forward. It does not calculate safety limits or validate the simulation.</p>
+        </details>
+        <details>
+          <summary><span data-ui="code">Add a code excerpt</span> <span class="optional" data-ui="optional">Optional</span></summary>
+          <label for="excerpt" data-ui="excerpt">Included in the copied text only, not the JSON receipt</label>
+          <textarea id="excerpt" name="excerpt" rows="4" spellcheck="false" dir="ltr" maxlength="32768" placeholder="Paste a selected excerpt (max 32 KiB)" data-placeholder="excerptPH"></textarea>
+          <p class="mini" data-ui="codeNote">Only include code you may share. Remove passwords or private information.</p>
+        </details>
+        <div class="actions">
+          <button class="primary" id="build" type="submit" data-ui="build">Build handoff packet</button>
+          <button type="button" id="example" class="quiet" data-ui="example">Load example</button>
+        </div>
+        <div id="error" class="error" role="alert" hidden></div>
+      </form>
+    </section>
+    <section class="card out">
+      <div class="tag" data-ui="two">2 / Continue in another chat</div>
+      <h2 data-ui="packet">Your handoff packet</h2>
+      <p data-ui="review">Review the packet and remove any private details before copying.</p>
+      <textarea id="output" dir="auto" readonly aria-label="Handoff packet" data-label="packet" placeholder="Your packet will appear here." data-placeholder="outputPH"></textarea>
+      <div class="actions">
+        <button type="button" class="primary" id="copy" disabled data-ui="copy">Copy packet</button>
+        <button type="button" class="quiet" id="download" disabled data-ui="download">Download JSON</button>
+      </div>
+      <p id="status" role="status" aria-live="polite"></p>
+    </section>
+  </div>
+  <footer data-ui="footer">RelayReceipt · No account required. Your entries are not saved automatically.</footer>
+</main>
+</body>
+</html>

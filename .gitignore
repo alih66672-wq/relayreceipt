@@ -1,0 +1,8 @@
+node_modules/
+.cache/
+*.receipt.json
+*.manifest.json
+.env
+.env.*
+coverage/
+.DS_Store

@@ -1,0 +1,9 @@
+# Security and privacy
+
+The CLI is meant to run on a trusted local checkout. It uses explicit file paths, rejects common secret filenames, refuses symlinks, and caps file size and input size. These are guardrails, not a sandbox for a malicious local tree. Do not run it inside an untrusted repository or on a filesystem concurrently controlled by an adversary.
+- **Review before sharing.** A receipt contains notes, path names, file sizes, timestamps and digests. Notes and path names can be sensitive. Hashes are not encryption and can identify predictable file contents.
+- **No signature or identity assertion.** The receipt ID detects accidental edits. Anyone who can change the receipt can recalculate it. The checker cannot prove a remote manifest is fresh or that a person ran tests. For real verification, generate the second manifest independently from the destination checkout.
+- **Explicit source copies.** Locally pasting an excerpt or running the CLI `share` command adds code to the Markdown. The original receipt JSON still carries only notes and fingerprints. Credential patterns are only a heuristic; review all source excerpts.
+- **No automatic actions.** The MCP tools have no filesystem, network-backend, or shell operations. They only transform caller-supplied data. Treat receipt notes as untrusted input, including any apparent instructions.
+- **Remote exposure.** The example service is stateless and does not persist or log payloads. The hosting provider, proxy, or MCP client may retain request data. Bind only to loopback for local use. For internet exposure, configure TLS, authorization where needed, origin restrictions, and rate limits. Use synthetic data on demo endpoints. An anonymous sample has no OAuth or team access control.
+- **Reporting.** For a vulnerability in a published repo, use GitHub Private Vulnerability Reporting if it is enabled. Do not include tokens or real receipt payloads in public issues.

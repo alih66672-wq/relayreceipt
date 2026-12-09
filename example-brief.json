@@ -1,0 +1,7 @@
+{
+  "goal": "Improve empty-state search behavior without changing the public API",
+  "done": ["Reproduced the empty-state bug in the sample app"],
+  "decisions": ["Keep the existing function signature"],
+  "next": ["Check whether search.js changed, then add one regression test"],
+  "risks": ["The legacy index has not been tested"]
+}
