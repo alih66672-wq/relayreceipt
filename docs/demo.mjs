@@ -22,7 +22,7 @@ export const edited=Object.freeze(revised());
 export const compare=(before,after)=>Object.keys(before).map(path=>({path,state:!Object.hasOwn(after,path)?"unchecked":before[path]===after[path]?"unchanged":"changed"}));
 const EN={
   language:"Interface language",kicker:"INTERACTIVE DEMO · NO SETUP",title:"Don’t start your work over.",lead:"Pick up an example Gemini handoff in ChatGPT. See what changed, review what’s still uncertain, then copy a handoff that any assistant can read.",
-  try:"Try the simulation",code:"Source on GitHub ↗",diagram:"Illustration of a desk-lamp hinge at two positions",caption:"Desk-lamp hinge · simplified geometry",step:"01 / HANDOFF LAB",work:"See what survives a handoff.",
+  try:"Try the simulation",code:"Source on GitHub ↗", check: "Check your files ↗",diagram:"Illustration of a desk-lamp hinge at two positions",caption:"Desk-lamp hinge · simplified geometry",step:"01 / HANDOFF LAB",work:"See what survives a handoff.",
   scene:"Desk-lamp hinge: live calculation",choose:"Change the angle step and see the file check respond. The browser recalculates the simplified model.",control:"Angle step",snapshots:"Source snapshot",before:"Original state",after:"After an edit",caution:"Model limits.",warn:"This is a geometric example, not a physical test or an approved safety limit.",packet:"Handoff packet",
   review:"The receiving assistant can see the assumptions, reported result, file status, and next step in one place.",copy:"Copy handoff",full:"Explore the full tool ↗",privacy:"No account. No uploads. This sample runs in your browser.",
   changed:"Changed",unchecked:"Unchecked",unchanged:"Unchanged",clean:"All 3 sample files match. This does not validate the model.",dirty:"1 file changed, 1 was not checked. Review both before using the old conclusion.",partial:"No tracked contents changed among the checked files; 1 file was not checked.",copied:"Handoff copied. Paste it in another chat.",selected:"Handoff selected. Use your device’s Copy command.",
@@ -30,7 +30,7 @@ const EN={
 };
 const AR={
   language:"لغة الواجهة",kicker:"تجربة تفاعلية · بدون إعداد",title:"كمّل شغلك من وين وقفت.",lead:"جرّب تسليم شغل هندسي من Gemini إلى ChatGPT. شوف شنو تغيّر، وشنو بعده غير مؤكد، وانسخ الحزمة لأي مساعد.",
-  try:"جرّب المحاكاة",code:"المشروع على GitHub ↗",diagram:"رسم توضيحي لمفصل مصباح مكتبي بوضعيتين",caption:"مفصل مصباح مكتبي · نموذج هندسي مبسّط",step:"٠١ / مختبر التسليم",work:"شوف شنو ينتقل بالشغل.",
+  try:"جرّب المحاكاة",code:"المشروع على GitHub ↗", check: "افحص ملفاتك ↗",diagram:"رسم توضيحي لمفصل مصباح مكتبي بوضعيتين",caption:"مفصل مصباح مكتبي · نموذج هندسي مبسّط",step:"٠١ / مختبر التسليم",work:"شوف شنو ينتقل بالشغل.",
   scene:"مفصل مصباح مكتبي: حساب مباشر",choose:"غيّر خطوة الزاوية وشوف شلون يتغيّر فحص الملفات. المتصفح يعيد حساب النموذج المبسّط.",control:"خطوة الزاوية",snapshots:"حالة الملفات",before:"الحالة الأصلية",after:"بعد التعديل",caution:"حدود النموذج.",warn:"هذا مثال هندسي مبسّط، مو اختبار على جهاز حقيقي أو تحديد لزاوية أمان.",packet:"حزمة التسليم",
   review:"الافتراضات والنتيجة المسجّلة وحالة الملفات والخطوة الجاية، كلها بمكان واحد.",copy:"انسخ الحزمة",full:"شوف الأداة الكاملة ↗",privacy:"بدون حساب وبدون رفع ملفات. المثال يشتغل داخل متصفحك.",
   changed:"تغيّر",unchecked:"ما انفحص",unchanged:"ما تغيّر",clean:"الملفات الثلاثة مطابقة للمثال الأول. هذا مو إثبات لصحة النموذج.",dirty:"ملف تغيّر وملف ما انفحص. راجعها قبل الاعتماد على الاستنتاج القديم.",partial:"الملفات اللي انفحصت ما تغيّرت، بس ملف واحد ما انفحص.",copied:"تم النسخ. الصق الحزمة بمحادثة ثانية.",selected:"حددنا لك النص. انسخه بخيار «نسخ» من جهازك.",
@@ -48,6 +48,7 @@ function boot(){
     const t=locale==="ar"?AR:EN;
     document.documentElement.lang=locale; document.documentElement.dir=locale==="ar"?"rtl":"ltr";
     document.querySelectorAll("[data-ui]").forEach(el=>el.textContent=t[el.dataset.ui]);
+    document.querySelector("[data-ui=check]")?.setAttribute("href",locale==="ar"?"check.html#ar":"check.html");
     document.querySelectorAll("[data-label]").forEach(el=>el.setAttribute("aria-label",t[el.dataset.label]));
     for(const k of ["en","ar"]) id(k).setAttribute("aria-pressed",String(k===locale));
     id("baseline").setAttribute("aria-pressed",String(after===baseline));

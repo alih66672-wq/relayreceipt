@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Check the freshness of your RelayReceipt files directly on your device.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; form-action 'none'; base-uri 'none'">
+<title>Check your files · RelayReceipt</title>
+<link rel="stylesheet" href="demo.css"><link rel="stylesheet" href="check.css"><script type="module" src="check.mjs"></script>
+</head>
+<body><div class="wrap verify">
+<header><a class="brand" href="./" dir="ltr"><span class="brandmark" aria-hidden="true">⇄</span>RelayReceipt</a><div class="languages" dir="ltr" role="group" aria-label="Language"><button id="en" lang="en" aria-pressed="true">English</button><button id="ar" lang="ar" aria-pressed="false">العربية</button></div></header>
+<main>
+<div class="intro verify-intro">
+<p class="kicker" data-i="kicker">RELAYRECEIPT / PRIVATE FILE CHECK</p>
+<h1 data-i="title">Check before you continue.</h1>
+<p class="dek" data-i="lead">Load a RelayReceipt JSON file, choose the current copies, and see what changed since the handoff. Your files stay on this device.</p>
+</div>
+<section class="panels">
+<div class="panel">
+<h2 data-i="receipt">1. Load your receipt</h2>
+<p class="sub" data-i="path">Use the JSON receipt from the CLI or the local RelayReceipt app. This page doesn’t need your chat history.</p>
+<div class="file-select"><label for="receipt" data-i="choose">Choose receipt JSON</label><input id="receipt" type="file" accept=".json,application/json"></div>
+<details><summary data-i="paste">Or paste receipt JSON</summary><textarea id="pasted" dir="ltr" maxlength="262144" spellcheck="false" autocomplete="off" aria-label="Receipt JSON"></textarea><button class="cta" id="open" data-i="load">Load receipt</button></details>
+<button class="plain" id="clear" data-i="clear">Clear loaded data</button>
+<p id="notice" role="status"></p>
+</div>
+<div class="panel">
+<h2 data-i="check">2. Compare current files</h2>
+<p class="sub" data-i="scope">For each tracked path, choose the matching file yourself. Unselected files stay unchecked. This compares bytes, not the quality of your work.</p>
+<div id="rows"></div><p id="count" role="status"></p>
+<button id="copy" class="cta" disabled data-i="copy">Copy checked handoff</button>
+<details id="preview"><summary data-i="preview">Preview Markdown</summary><textarea id="markdown" dir="auto" readonly aria-label="Handoff Markdown"></textarea></details>
+</div>
+</section>
+</main><footer><a href="./" data-i="back">Back to the example ↗</a><span data-i="footer">No account. No uploads. No browser storage.</span></footer>
+</div></body></html>
