@@ -13,6 +13,12 @@ Try an example handoff in your browser: change the angle step, see which files c
 - **Explicit scope:** distinguishes changed, missing, appeared, and unchecked files. A match is only about the selected paths.
 - **No transcript export or AI API key:** the MCP service never reads your filesystem, stores receipts, or executes commands. The local CLI reads selected files to hash them; it never embeds the file contents.
 
+## Use RelayReceipt as an Agent Skill
+
+[Download the portable skill](RelayReceipt-Skill.zip) · [Install on ChatGPT, Claude, Claude Code, or Codex](SKILL-SETUP.md).
+
+It teaches the assistant when to prepare or check a handoff. Users with file access in a shell can also run the bundled local verifier. The CLI and browser demo remain available separately.
+
 ## Copy a handoff to another account
 
 Run `npm run mcp:http` and open **http://127.0.0.1:8787/** on the same computer. Write a brief or paste a receipt, click **Build handoff packet**, review it, then **Copy packet**. The interface opens in English. Use the **English / العربية** switch to change labels and reading direction without clearing your notes. Your own notes are not translated. Paste it into a new session in another ChatGPT account, Claude, Gemini, or any other assistant. No MCP installation is required for copy/paste.
