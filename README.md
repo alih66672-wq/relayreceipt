@@ -1,4 +1,4 @@
-![RelayReceipt: hand off the work and check what changed](banner.svg)
+![RelayReceipt overview: send the decision and next step; see that search.js changed and notes.md did not](relayreceipt-overview-en.png)
 
 <p align="center"><a href="https://alih66672-wq.github.io/relayreceipt/"><strong>Try it now</strong></a></p>
 
