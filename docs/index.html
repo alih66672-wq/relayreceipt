@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Try a RelayReceipt AI handoff using a simulated engineering example. No account, installs, or uploads.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self';">
+<title>Try RelayReceipt</title><link rel="stylesheet" href="demo.css"><script type="module" src="demo.mjs"></script>
+</head>
+<body>
+<div class="wrap">
+<header><a href="https://github.com/alih66672-wq/relayreceipt" class="brand" dir="ltr"><span class="brandmark" aria-hidden="true">⇄</span>RelayReceipt</a><div class="languages" dir="ltr" role="group" aria-label="Interface language" data-label="language"><button id="en" lang="en" aria-pressed="true">English</button><button id="ar" lang="ar" aria-pressed="false">العربية</button></div></header>
+<main>
+<section class="hero">
+  <div class="intro">
+    <div class="kicker"><i></i><span data-ui="kicker">INTERACTIVE DEMO · NO SETUP</span></div>
+    <h1 data-ui="title">Don’t start your work over.</h1>
+    <p class="dek" data-ui="lead">Pick up an example Gemini handoff in ChatGPT. See what changed, review what’s still uncertain, then copy a handoff that any assistant can read.</p>
+    <div class="buttons"><a class="cta" href="#play" data-ui="try">Try the simulation</a><a class="plain" href="https://github.com/alih66672-wq/relayreceipt" data-ui="code">Source on GitHub ↗</a></div>
+  </div>
+  <figure class="diagram">
+    <svg viewBox="0 0 400 238" role="img" aria-labelledby="diagram-title">
+      <title id="diagram-title" data-ui="diagram">Illustration of a desk-lamp hinge at two positions</title>
+      <defs><pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#b7dfce" opacity=".28"/></pattern></defs>
+      <rect x="0" y="0" width="400" height="238" fill="url(#grid)"/>
+      <path d="M35 190h330" stroke="#536f73" stroke-width="1"/>
+      <path d="M113 168h79l15 19H98Z" fill="#294243" stroke="#8bc9b7" stroke-width="2"/>
+      <path d="M150 167v-23l91-70" fill="none" stroke="#8eaaa5" stroke-width="5" stroke-dasharray="6 7"/>
+      <path d="M150 168v-24l120-38" fill="none" stroke="#adecc9" stroke-width="8" stroke-linejoin="round"/>
+      <path d="M267 105l22-19 42 27-10 20-49-6Z" fill="#eebc75" stroke="#ffd69d" stroke-width="2"/>
+      <circle cx="150" cy="144" r="10" fill="#112727" stroke="#adecc9" stroke-width="3"/><circle cx="150" cy="144" r="3.2" fill="#eebc75"/>
+      <path d="M198 106a61 61 0 0 1 11 20" fill="none" stroke="#f1bb75" stroke-width="2" stroke-dasharray="3 4"/>
+      <path d="M315 144l35 30m-48-22 15 29m34-44 26 13" fill="none" stroke="#fadea6" stroke-width="2" opacity=".52"/>
+      <path d="M75 165 124 148M247 58l-24 24" stroke="#759095" stroke-width="1.3"/>
+      <circle cx="75" cy="165" r="2.6" fill="#bcdecc"/><circle cx="247" cy="58" r="2.6" fill="#bcdecc"/>
+    </svg>
+    <figcaption data-ui="caption">Desk-lamp hinge · simplified geometry</figcaption>
+  </figure>
+</section>
+<section id="play" aria-labelledby="work-title">
+  <div class="sectiontop"><span class="kicker" data-ui="step">01 / HANDOFF LAB</span><h2 id="work-title" data-ui="work">See what survives a handoff.</h2></div>
+  <div class="panels">
+    <section class="panel">
+      <div class="flow" dir="ltr"><span>Gemini</span><b aria-hidden="true">→</b><span>ChatGPT</span></div>
+      <h3 data-ui="scene">Desk-lamp hinge: live calculation</h3>
+      <p class="sub" data-ui="choose">Change the angle step and see the file check respond. The browser recalculates the simplified model.</p>
+      <div class="tabs" role="group" aria-label="Source snapshot" data-label="snapshots"><button id="baseline" aria-pressed="false" data-ui="before">Original state</button><button id="edited" aria-pressed="true" data-ui="after">After an edit</button></div>
+      <label class="tuning" for="step"><span data-ui="control">Angle step</span>
+        <select id="step"><option value="5">5°</option><option value="10">10°</option><option value="15">15°</option></select>
+      </label>
+      <p id="calculation" class="calc" aria-live="polite"></p>
+      <div class="files" id="files" aria-live="polite"></div>
+      <p id="summary" class="state" aria-live="polite"></p>
+      <div class="warning"><strong data-ui="caution">Model limits.</strong> <span data-ui="warn">This is a geometric example, not a physical test or an approved safety limit.</span></div>
+    </section>
+    <section class="panel packet">
+      <h3 data-ui="packet">Handoff packet</h3>
+      <p class="sub" data-ui="review">The receiving assistant can see the assumptions, reported result, file status, and next step in one place.</p>
+      <textarea id="packet" dir="auto" readonly aria-label="Handoff packet" data-label="packet"></textarea>
+      <div class="buttons"><button id="copy" class="cta" data-ui="copy">Copy handoff</button><a href="https://github.com/alih66672-wq/relayreceipt" class="plain" data-ui="full">Explore the full tool ↗</a></div>
+      <p id="copymessage" class="status" role="status"></p>
+    </section>
+  </div>
+</section>
+</main>
+<footer><span data-ui="privacy">No account. No uploads. This sample runs in your browser.</span><span dir="ltr">RelayReceipt · MIT</span></footer>
+</div></body></html>
